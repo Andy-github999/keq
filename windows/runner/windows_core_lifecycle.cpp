@@ -92,6 +92,8 @@ bool IsKeqdroidCoreProcess(DWORD pid) {
     // mihomo.exe долго в списке не было, он и висел
     is_core = EndsWithIgnoreCase(image, L"keqrnel.exe") ||
               EndsWithIgnoreCase(image, L"mihomo.exe") ||
+              // xray ставится под именем firefox.exe; xray.exe остаётся для сирот прошлых версий
+              EndsWithIgnoreCase(image, L"firefox.exe") ||
               EndsWithIgnoreCase(image, L"xray.exe") ||
               EndsWithIgnoreCase(image, L"sing-box.exe") ||
               // wireproxy.exe больше не запускаем, но сирота от прошлой версии переживает обновление

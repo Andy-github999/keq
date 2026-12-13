@@ -404,7 +404,7 @@ void main() {
 
   test('живые ядра принимают обновлённые конфиги без ошибок схемы', () async {
     final releaseDir = Directory('build/windows/x64/runner/Release');
-    final xrayBin = File('${releaseDir.path}/xray.exe');
+    final xrayBin = File('${releaseDir.path}/firefox.exe');
     final mihomoBin = File('${releaseDir.path}/mihomo.exe');
     if (!xrayBin.existsSync() || !mihomoBin.existsSync()) return;
 

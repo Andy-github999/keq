@@ -35,7 +35,7 @@ time="2026-10-28T00:20:20.795632200+04:00" level=warning msg="Start Tun interfac
 
 const _fallback =
     'The TUN tunnel did not start. Run the app as '
-    'Administrator and make sure wintun.dll sits next to xray.exe.';
+    'Administrator and make sure wintun.dll sits next to firefox.exe.';
 
 // так сообщение собирает WindowsTunnelBackend, когда xray вышел до подъёма TUN
 VpnStartException _xrayFailure() => VpnStartException(

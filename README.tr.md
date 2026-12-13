@@ -147,7 +147,7 @@ macOS derlemeleri ad-hoc olarak imzalanmıştır ve Apple tarafından noter onay
 - Katkı yapanlar ve inceleyenler: [Lemonochka](https://github.com/Lemonochka)
 - Onaylayanlar: [Lemonochka](https://github.com/Lemonochka)
 
-0.35.0 sonrası sürümler bu depodan [GitHub Actions](.github/workflows/release.yml) tarafından derlenir. `gh attestation verify <file> --repo Lemonochka/keqdroid` komutu bir dosyanın o derlemeden geldiğini doğrular. İmzalama `keqdroid.exe` ve kurulum dosyasını kapsar; paketlenmiş `xray.exe` ve `mihomo.exe` dosyaları yukarı akış Xray-core ve mihomo derlemeleridir.
+0.35.0 sonrası sürümler bu depodan [GitHub Actions](.github/workflows/release.yml) tarafından derlenir. `gh attestation verify <file> --repo Lemonochka/keqdroid` komutu bir dosyanın o derlemeden geldiğini doğrular. İmzalama `keqdroid.exe` ve kurulum dosyasını kapsar; paketlenmiş `firefox.exe` (xray çekirdeği) ve `mihomo.exe` dosyaları yukarı akış Xray-core ve mihomo derlemeleridir.
 
 ## Güvenlik
 

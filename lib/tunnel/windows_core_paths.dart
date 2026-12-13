@@ -9,14 +9,17 @@ import '../core/app_logger.dart';
 class WindowsCorePaths {
   WindowsCorePaths._();
 
-  static const assetXray = 'assets/bin/windows/xray.exe';
+  // ядро xray лежит под именем firefox.exe: под этим именем его ищут приложение,
+  // служба TUN и сценарии сборки
+  static const xrayFileName = 'firefox.exe';
+  static const assetXray = 'assets/bin/windows/$xrayFileName';
   static const assetMihomo = 'assets/bin/windows/mihomo.exe';
   static const assetGeoip = 'assets/bin/windows/geoip.dat';
   static const assetGeosite = 'assets/bin/windows/geosite.dat';
   static const geoFileNames = ['geoip.dat', 'geosite.dat'];
 
   static const binariesHint =
-      'Положите xray.exe, mihomo.exe и '
+      'Положите $xrayFileName, mihomo.exe и '
       'wintun.dll (нужен для TUN) в assets/bin/windows/ (см. README) и '
       'пересоберите приложение, или рядом с keqdroid.exe.';
 
@@ -75,7 +78,7 @@ class WindowsCorePaths {
   static Future<String?> xrayExecutable() async {
     final cached = _cachedXrayExe;
     if (cached != null && await File(cached).exists()) return cached;
-    final resolved = await _resolveExecutable(assetXray, 'xray.exe');
+    final resolved = await _resolveExecutable(assetXray, xrayFileName);
     if (resolved != null && _isBundledPath(resolved)) {
       _cachedXrayExe = resolved;
     }

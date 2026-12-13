@@ -219,8 +219,8 @@ void main() {
     }
 
     // xray для ПК собран из того же дерева, что libxray: версия в mod.
-    test('xray.exe сам является xray-core', () async {
-      await expectCore('assets/bin/windows/xray.exe', (info) {
+    test('firefox.exe сам является xray-core', () async {
+      await expectCore('assets/bin/windows/firefox.exe', (info) {
         expect(info.goVersion, startsWith('go1.'));
         expect(info.modulePath, 'github.com/xtls/xray-core');
         expect(info.moduleVersion, startsWith('v'));

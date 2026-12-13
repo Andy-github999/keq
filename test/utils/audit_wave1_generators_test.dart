@@ -50,7 +50,7 @@ void main() {
     if (binDir == null) return;
     tempRoot = await Directory.systemTemp.createTemp('audit_wave1_gen_');
     final xrayBin = File(
-      p.join(binDir, Platform.isWindows ? 'xray.exe' : 'xray'),
+      p.join(binDir, Platform.isWindows ? 'firefox.exe' : 'xray'),
     );
     if (xrayBin.existsSync()) {
       if (Platform.isLinux) {

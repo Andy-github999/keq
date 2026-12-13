@@ -977,6 +977,9 @@ class _TunnelModeTile extends ConsumerWidget {
 
 const _selectableCores = <String, String>{
   'libxray.so': AppSettings.vpnCoreXray,
+  'firefox.exe': AppSettings.vpnCoreXray,
+  // прошлые сборки ставили ядро под этим именем: строка остаётся, чтобы
+  // обновление с них не потеряло выбор ядра в списке
   'xray.exe': AppSettings.vpnCoreXray,
   'xray': AppSettings.vpnCoreXray,
   'libmihomo.so': AppSettings.vpnCoreMihomo,

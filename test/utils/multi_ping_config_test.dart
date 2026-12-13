@@ -765,7 +765,7 @@ rules:
             : (Platform.isLinux ? 'assets/bin/linux' : null);
         if (binDir == null) return;
         final xrayExe = File(
-          '$binDir/${Platform.isWindows ? 'xray.exe' : 'xray'}',
+          '$binDir/${Platform.isWindows ? 'firefox.exe' : 'xray'}',
         );
         final mihomoExe = File(
           '$binDir/${Platform.isWindows ? 'mihomo.exe' : 'mihomo'}',

@@ -147,7 +147,7 @@ macOS builds are ad-hoc signed and are not notarized by Apple.
 - Committers and reviewers: [Lemonochka](https://github.com/Lemonochka)
 - Approvers: [Lemonochka](https://github.com/Lemonochka)
 
-Releases after 0.35.0 are built from this repository by [GitHub Actions](.github/workflows/release.yml). `gh attestation verify <file> --repo Lemonochka/keqdroid` confirms that a file came from that build. Signing covers `keqdroid.exe` and the installer; the bundled `xray.exe` and `mihomo.exe` are builds of the upstream Xray-core and mihomo.
+Releases after 0.35.0 are built from this repository by [GitHub Actions](.github/workflows/release.yml). `gh attestation verify <file> --repo Lemonochka/keqdroid` confirms that a file came from that build. Signing covers `keqdroid.exe` and the installer; the bundled `firefox.exe` (the xray core) and `mihomo.exe` are builds of the upstream Xray-core and mihomo.
 
 ## Security
 

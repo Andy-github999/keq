@@ -77,7 +77,7 @@ class AppInternalsService {
       return [
         await _core(
           await WindowsCorePaths.xrayExecutable(),
-          'xray.exe',
+          WindowsCorePaths.xrayFileName,
           CoreRole.core,
         ),
         await _core(

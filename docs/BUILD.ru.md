@@ -158,7 +158,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 
 Подпись через SignPath Foundation встроена в workflow и выключена, пока в репозитории нет переменных `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG` и секрета `SIGNPATH_API_TOKEN`. Без них те же файлы собираются неподписанными. С ними релиз делает два запроса на подпись, и на боевой политике каждый ждёт одобрения на signpath.io:
 
-1. `sign-windows` отправляет релизный zip вместе с деинсталлятором Inno Setup. Подписываются только `keqdroid.exe` и деинсталлятор: `xray.exe` и `mihomo.exe` собраны из чужих исходников.
+1. `sign-windows` отправляет релизный zip вместе с деинсталлятором Inno Setup. Подписываются только `keqdroid.exe` и деинсталлятор: `firefox.exe` (ядро xray) и `mihomo.exe` собраны из чужих исходников.
 2. `installer` собирает `setup.exe` из этих подписанных файлов, `sign-installer` отправляет его.
 
 Inno Setup подписывает свой деинсталлятор только во время компиляции, поэтому `tool/build_windows_installer.ps1` достаёт его из одной компиляции (`-ExportUninstaller`) и вкладывает подписанную копию в следующую (`-SignedUninstaller`). Inno отвергает подписанный файл, если он отличается от его собственного чем-то кроме подписи.

@@ -5,7 +5,7 @@ compile time, so they have to exist first.
 
 | File | Used for | In git? |
 |------|----------|---------|
-| `xray.exe` | the Xray core: Proxy and TUN for all xray protocols (VLESS, VMess, Trojan, SS, Hysteria2); in TUN mode it owns the wintun adapter itself | yes (committed) |
+| `firefox.exe` | the Xray core (shipped under this name): Proxy and TUN for all xray protocols (VLESS, VMess, Trojan, SS, Hysteria2); in TUN mode it owns the wintun adapter itself | yes (committed) |
 | `mihomo.exe` | the Clash core: ready-made Clash configs, plain links and AmneziaWG profiles; in TUN mode it owns the wintun adapter itself | yes (committed) |
 | `wintun.dll` | the Windows TUN adapter, loaded at runtime by both cores | yes (committed) |
 | `geoip.dat` | optional, enables `geoip:…` routing rules (xray side) | yes |
@@ -13,9 +13,13 @@ compile time, so they have to exist first.
 
 Proxy mode runs xray with a local SOCKS/HTTP inbound and points the Windows system
 proxy at it; TUN mode runs xray with its own TUN inbound and needs the app as
-administrator (plus `wintun.dll` next to xray.exe).
+administrator (plus `wintun.dll` next to firefox.exe).
 
-Build `xray.exe` with `tool/build_xray_cores.ps1 -Target windows`, from a checkout of
+The xray binary is shipped as `firefox.exe`, and every lookup — the app
+(`WindowsCorePaths.xrayFileName`), the TUN service, the updater and the packaging
+scripts — goes by that name. Renaming the file alone is not enough.
+
+Build it with `tool/build_xray_cores.ps1 -Target windows`, from a checkout of
 [Lemonochka/keqrnel](https://github.com/Lemonochka/keqrnel) next to this repository: its
 `tools/patchxray` prepares the patched xray-core tree. A stock xray lacks the patches
 the app relies on (process rules for the TUN, the program in the access log, a clean

@@ -535,7 +535,7 @@ void Status(PendingResult result) {
           const std::wstring dir = ExeDir();
           // ядра, которые приложение отдаст службе, она обязана узнать: иначе после обновления её надо переставить
           trusted = parts[1] == "1" &&
-                    parts[2] == FileSha256(dir + L"\\xray.exe") &&
+                    parts[2] == FileSha256(dir + L"\\firefox.exe") &&
                     parts[3] == FileSha256(dir + L"\\mihomo.exe") &&
                     parts[4] == FileSha256(dir + L"\\wintun.dll");
         }

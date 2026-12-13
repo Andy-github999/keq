@@ -24,7 +24,7 @@ foreach(flag_var
   string(REPLACE "/MD" "/MT" ${flag_var} "${${flag_var}}")
 endforeach()
 
-keq_core_hash(KEQ_XRAY_SHA256 xray.exe)
+keq_core_hash(KEQ_XRAY_SHA256 firefox.exe)
 keq_core_hash(KEQ_MIHOMO_SHA256 mihomo.exe)
 keq_core_hash(KEQ_WINTUN_SHA256 wintun.dll)
 configure_file(core_hashes.h.in "${CMAKE_CURRENT_BINARY_DIR}/core_hashes.h" @ONLY)

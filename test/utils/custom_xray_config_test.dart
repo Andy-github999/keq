@@ -1461,7 +1461,7 @@ void main() {
         expect(dead.tags, ['socks']);
 
         final xrayBin = Platform.isWindows
-            ? File('assets/bin/windows/xray.exe')
+            ? File('assets/bin/windows/firefox.exe')
             : (Platform.isLinux ? File('assets/bin/linux/xray') : null);
         if (xrayBin != null && xrayBin.existsSync()) {
           final generated = ConfigGeneratorV2.generateConfig(

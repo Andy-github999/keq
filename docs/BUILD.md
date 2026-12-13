@@ -158,7 +158,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 
 Signing through SignPath Foundation is part of the workflow and stays off until the repository has the variables `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG` and the secret `SIGNPATH_API_TOKEN`. Without them the same files are built unsigned. With them, a release makes two signing requests, and under the release policy each waits to be approved on signpath.io:
 
-1. `sign-windows` sends the release zip together with the Inno Setup uninstaller. Only `keqdroid.exe` and the uninstaller are signed: `xray.exe` and `mihomo.exe` are upstream builds.
+1. `sign-windows` sends the release zip together with the Inno Setup uninstaller. Only `keqdroid.exe` and the uninstaller are signed: `firefox.exe` (the xray core) and `mihomo.exe` are upstream builds.
 2. `installer` builds `setup.exe` from these signed files, and `sign-installer` sends it.
 
 Inno Setup signs its uninstaller only while compiling, so `tool/build_windows_installer.ps1` takes it out of one compile (`-ExportUninstaller`) and puts the signed copy into the next (`-SignedUninstaller`). Inno refuses a signed file that differs from its own in anything but the signature.

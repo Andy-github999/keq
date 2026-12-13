@@ -248,7 +248,8 @@ class WindowsTunnelBackend
     final bin = await WindowsCorePaths.xrayExecutable();
     if (bin == null) {
       throw VpnStartException(
-        'xray.exe not found. ${WindowsCorePaths.binariesHint}',
+        '${WindowsCorePaths.xrayFileName} not found. '
+        '${WindowsCorePaths.binariesHint}',
       );
     }
     final isTun = request.mode == ConnectionMode.tun;
@@ -772,7 +773,10 @@ class WindowsTunnelBackend
     );
   }
 
-  String _tunStartError(StringBuffer log, {String core = 'xray.exe'}) {
+  String _tunStartError(
+    StringBuffer log, {
+    String core = WindowsCorePaths.xrayFileName,
+  }) {
     final text = log.toString();
     return tunStartFailureMessage(
       fallback:

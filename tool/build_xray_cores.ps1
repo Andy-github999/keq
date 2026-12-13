@@ -1,7 +1,7 @@
 # Build xray for every platform from one patched xray-core:
 #
 #   android - libxray.so (arm64-v8a and armeabi-v7a)
-#   windows - assets/bin/windows/xray.exe
+#   windows - assets/bin/windows/firefox.exe (the xray core under that name)
 #   linux   - assets/bin/linux/xray
 #
 # The keqrnel checkout owns the patched tree: its tools/patchxray takes the
@@ -147,8 +147,8 @@ Prepare-Xray -Src ".build/xray-android" -ModFile "go.android.mod" -Extra (Join-P
 if ($wantWindows) {
     Build-Core -ModFile "go.android.mod" -Goos "windows" -Goarch "amd64" -Ldflags "-w" `
         -Package "github.com/xtls/xray-core/main" `
-        -OutPath (Join-Path $repoRoot "assets\bin\windows\xray.exe") `
-        -Label "xray.exe for windows/amd64"
+        -OutPath (Join-Path $repoRoot "assets\bin\windows\firefox.exe") `
+        -Label "firefox.exe (xray core) for windows/amd64"
 }
 
 if ($wantLinux) {

@@ -613,7 +613,8 @@ bool ParseStart(const std::string& payload, StartRequest* req) {
 std::string StartCore(HANDLE pipe_handle, Pipe* pipe, const StartRequest& req,
                       CoreRun* run) {
   const bool xray = req.kind == "xray";
-  const wchar_t* core_name = xray ? L"xray.exe" : L"mihomo.exe";
+  // ядро xray приложение ставит под именем firefox.exe (см. WindowsCorePaths.xrayFileName)
+  const wchar_t* core_name = xray ? L"firefox.exe" : L"mihomo.exe";
   const char* want = xray ? KEQ_XRAY_SHA256 : KEQ_MIHOMO_SHA256;
   if (want[0] == '\0' || KEQ_WINTUN_SHA256[0] == '\0') {
     return "this service was built without the cores";

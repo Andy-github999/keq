@@ -147,7 +147,7 @@ https://github.com/user-attachments/assets/e1f899dd-4f2c-4ca2-896c-1da64a3a5645
 - Авторы и ревьюеры: [Lemonochka](https://github.com/Lemonochka)
 - Подтверждает подпись: [Lemonochka](https://github.com/Lemonochka)
 
-Релизы после 0.35.0 собираются из этого репозитория в [GitHub Actions](.github/workflows/release.yml). Команда `gh attestation verify <файл> --repo Lemonochka/keqdroid` подтверждает, что файл получен этой сборкой. Подписываются `keqdroid.exe` и установщик; вложенные `xray.exe` и `mihomo.exe` собраны из исходного кода Xray-core и mihomo.
+Релизы после 0.35.0 собираются из этого репозитория в [GitHub Actions](.github/workflows/release.yml). Команда `gh attestation verify <файл> --repo Lemonochka/keqdroid` подтверждает, что файл получен этой сборкой. Подписываются `keqdroid.exe` и установщик; вложенные `firefox.exe` (ядро xray) и `mihomo.exe` собраны из исходного кода Xray-core и mihomo.
 
 ## Безопасность
 

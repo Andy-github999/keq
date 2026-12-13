@@ -119,7 +119,7 @@ install(DIRECTORY "${PROJECT_BUILD_DIR}/${FLUTTER_ASSET_DIR_NAME}"
 # Flutter bundles assets into every platform, which dragged these into the
 # Android APK (~150 MB dead weight). Installing them here keeps the Windows
 # build self-contained while the APK and the Linux build don't get them.
-#   xray.exe      - xray core; in TUN mode owns the wintun adapter itself
+#   firefox.exe   - xray core (shipped under this name); in TUN mode owns the wintun adapter itself
 #   mihomo.exe    - Clash core; owns its own wintun adapter in TUN mode
 #   wintun.dll    - Windows TUN adapter, loaded at runtime by both cores
 #   *.dat         - geoip/geosite for xray and mihomo geo routing

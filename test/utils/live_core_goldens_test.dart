@@ -46,7 +46,7 @@ void main() {
     () async {
       if (binDir == null) return;
       final xrayBin = File(
-        p.join(binDir, Platform.isWindows ? 'xray.exe' : 'xray'),
+        p.join(binDir, Platform.isWindows ? 'firefox.exe' : 'xray'),
       );
       if (!xrayBin.existsSync()) return;
       if (Platform.isLinux) {

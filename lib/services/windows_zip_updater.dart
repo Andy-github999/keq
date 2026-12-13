@@ -186,8 +186,9 @@ Start-Sleep -Seconds 3
 
 # 2) stop leftover processes that may lock binaries in the install dir.
 #    Match by executable path, not just name: the same names (xray, sing-box,
-#    mihomo) may belong to other apps on this machine.
-foreach ($name in @('keqdroid', 'keqrnel', 'mihomo', 'xray', 'sing-box')) {
+#    mihomo, firefox) may belong to other apps on this machine — the xray core
+#    ships as firefox.exe, and a real Firefox must not be touched.
+foreach ($name in @('keqdroid', 'keqrnel', 'mihomo', 'xray', 'firefox', 'sing-box')) {
   Get-Process -Name $name -ErrorAction SilentlyContinue | Where-Object {
     try {
       $_.Path -and $_.Path.StartsWith($TargetDir, [System.StringComparison]::OrdinalIgnoreCase)
