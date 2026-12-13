@@ -15,6 +15,9 @@ class ReleaseSignature {
   static List<String> publicKeys = const [
     'pPWpQvbW0WGwkEr/YcOsnEIeZ2CZTsOh/d/4Y+g6Q9k=',
     'pMuHfej/dlfiszKhI7UCgfX3Ljch5YiCSv9TzIRRzpw=',
+    // ключ secrets/update_signing_key.pem: его приватная половина лежит в секрете
+    // UPDATE_SIGNING_KEY, tool/sign_sums.sh без этой строки отказывается подписывать
+    'yzUN95zl7vfB6zccDoMlSEhub6didlwFDFwNpFbSnis=',
   ];
 
   static Map<String, dynamic>? sumsAsset(List<Object?>? assets) =>
